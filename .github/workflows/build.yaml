@@ -44,3 +44,7 @@ jobs:
         ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}      
       run: |
         docker push "${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}"
+
+    - name: Deploy to Kubernetes/EKS
+      run: |
+        kubectl apply -f k8s/
