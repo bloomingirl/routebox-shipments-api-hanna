@@ -1,0 +1,55 @@
+name: Build and Deploy
+
+# triggers
+on:
+  push:
+
+permissions:
+  id-token: write   # This is required for requesting the JWT
+  contents: read    # This is required for actions/checkout
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      ECR_REPOSITORY: routebox-shipments-api
+      # IMAGE_TAG: ${{ github.sha }}
+    # defaults:
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v6
+    
+    - name: AWS Login
+      uses: aws-actions/configure-aws-credentials@v6.1.0
+      with:
+        aws-region: us-east-1
+        role-to-assume: arn:aws:iam::834786370659:role/gha-routebox-shipments-api-dev
+        role-session-name: gha-session
+
+    - name: Login to Amazon ECR
+      id: login-ecr
+      uses: aws-actions/amazon-ecr-login@v2
+
+    - name: Get short SHA
+      run: echo "IMAGE_TAG=${GITHUB_SHA::7}" >> $GITHUB_ENV
+
+    - name: Build image
+      env:
+        ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+      run: |
+        docker build -t "${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}" .
+
+    - name: Push image
+      env:
+        ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}      
+      run: |
+        docker push "${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}"
+
+    - name: Update kubeconfig
+      run: |
+        aws eks update-kubeconfig --region us-east-1 --name routebox-dev
+
+    - name: Deploy to Kubernetes/EKS
+      run: |
+        sed -i "s/REPLACE_TAG/${IMAGE_TAG}/g" k8s/deployment.yaml
+        kubectl apply -f k8s/
