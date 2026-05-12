@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: shipments-api
-          image: 834786370659.dkr.ecr.us-east-1.amazonaws.com/routebox-shipments-api:6775c0a-v3
+          image: 834786370659.dkr.ecr.us-east-1.amazonaws.com/routebox-shipments-api:REPLACE_TAG
           # command: ["/bin/sh", "-c"]
           # args: ["sleep 3600"]
           ports:
