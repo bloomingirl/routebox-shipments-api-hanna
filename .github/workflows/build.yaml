@@ -11,7 +11,9 @@ permissions:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    # env:
+    env:
+      ECR_REPOSITORY: routebox-shipments-api
+      IMAGE_TAG: 6775c0a-v3
     # defaults:
     steps:
     - name: Checkout code
@@ -24,5 +26,18 @@ jobs:
         role-to-assume: arn:aws:iam::834786370659:role/gha-routebox-shipments-api-dev
         role-session-name: gha-session
 
-    - name: Test AWS Login
-      run: aws sts get-caller-identity
+    - name: Login to Amazon ECR
+      id: login-ecr
+      uses: aws-actions/amazon-ecr-login@v2
+
+    - name: Build image
+      env:
+        ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+      run: |
+        docker build -t "${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}" .
+
+    - name: Push image
+      env:
+        ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}      
+      run: |
+        docker push -t "${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}" .
