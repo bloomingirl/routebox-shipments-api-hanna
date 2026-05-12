@@ -21,7 +21,7 @@ jobs:
       uses: aws-actions/configure-aws-credentials@v6.1.0
       with:
         aws-region: us-east-1
-        role-to-assume: arn:aws:iam::834786370659:role/gha-routebox-infra-tf-dev
+        role-to-assume: arn:aws:iam::834786370659:role/gha-routebox-shipments-api-dev
         role-session-name: gha-session
 
     - name: Test AWS Login
