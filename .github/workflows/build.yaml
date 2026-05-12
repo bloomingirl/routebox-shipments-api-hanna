@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ECR_REPOSITORY: routebox-shipments-api
-      IMAGE_TAG: ${{ github.sha }}
+      # IMAGE_TAG: ${{ github.sha }}
     # defaults:
     steps:
     - name: Checkout code
@@ -29,6 +29,9 @@ jobs:
     - name: Login to Amazon ECR
       id: login-ecr
       uses: aws-actions/amazon-ecr-login@v2
+
+    - name: Get short SHA
+      run: echo "IMAGE_TAG=${GITHUB_SHA::7}" >> $GITHUB_ENV
 
     - name: Build image
       env:
