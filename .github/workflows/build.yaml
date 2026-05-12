@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ECR_REPOSITORY: routebox-shipments-api
-      IMAGE_TAG: 6775c0a-v3
+      IMAGE_TAG: ${{ github.sha }}
     # defaults:
     steps:
     - name: Checkout code
