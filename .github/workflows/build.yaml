@@ -52,4 +52,4 @@ jobs:
     - name: Deploy to Kubernetes/EKS
       run: |
         sed -i "s/REPLACE_TAG/${IMAGE_TAG}/g" k8s/deployment.yaml
-        kubectl apply -f k8s/
+        kubectl -n app-dev apply -f k8s/
