@@ -54,7 +54,7 @@ jobs:
 
     - name: Update kubeconfig
       run: |
-        aws eks update-kubeconfig --region us-east-1 --name routebox-dev
+        aws eks update-kubeconfig --region us-east-1 --name ${{ vars.CLUSTER_NAME }}
 
     - name: Deploy to Kubernetes/EKS
       run: |
