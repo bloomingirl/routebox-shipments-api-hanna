@@ -10,6 +10,10 @@ permissions:
 
 jobs:
   build-and-deploy:
+    # if staging branch => use staging environment  
+    # otherwise => use dev environment,
+    environment: ${{ github.ref == 'refs/heads/main' && 'prod' || github.ref == 'refs/heads/staging' && 'staging' || 'dev' }}
+     
     runs-on: ubuntu-latest
     env:
       ECR_REPOSITORY: routebox-shipments-api
@@ -23,7 +27,7 @@ jobs:
       uses: aws-actions/configure-aws-credentials@v6.1.0
       with:
         aws-region: us-east-1
-        role-to-assume: arn:aws:iam::834786370659:role/gha-routebox-shipments-api-dev
+        role-to-assume: ${{ vars.IAM_ROLE }}
         role-session-name: gha-session
 
     - name: Login to Amazon ECR
