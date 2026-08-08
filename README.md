@@ -5,6 +5,19 @@ The Shipments API is the customer-facing REST service for the RouteBox logistics
 
 ---
 
+## RouteBox Platform
+
+This repository is one component of the RouteBox platform.
+
+Related repositories:
+- [routebox-infra-tf-hanna](https://github.com/hannamarusych/routebox-infra-tf-hanna)
+- routebox-shipments-api-hanna (this repository)
+- [routebox-tracking-events-hanna](https://github.com/hannamarusych/routebox-tracking-events-hanna)
+- routebox-route-optimizer-hanna
+- routebox-ops-console-hanna
+
+---
+
 ## Key Highlights
 - RESTful API built with Node.js and Express
 - PostgreSQL persistence, shared with other RouteBox services
